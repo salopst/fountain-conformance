@@ -1,0 +1,229 @@
+{
+  "parser": {
+    "name": "/home/salopst/Projects/fountain-js/dist/index.js",
+    "version": "1.2.4"
+  },
+  "profile": "fountain-1.1",
+  "results": [
+    {
+      "id": "title.basic",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "title.multiline-custom",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "title.repeated-credits",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "scene.standard-numbered",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "scene.forced",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "scene.ellipsis-not-heading",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "action.forced-uppercase",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "action.uppercase-note-boundary",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "action.uppercase-note-no-blank",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "character.forced-numeric",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "character.single-letter",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "dialogue.parenthetical",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "dialogue.dual",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "dialogue.dual-parenthetical",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "lyrics.character",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "lyrics.standalone",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "transition.auto-forced",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "transition.false-positive",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "centered.basic",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "emphasis.styles",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "emphasis.escapes",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "page.break",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "notes.inline",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "notes.standalone-multiline",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "boneyard.block",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "sections.synopses",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "linebreaks.dialogue-gap",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "unicode.diacritics",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "scene.number-variants",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "indentation.action",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "title.after-body",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "torture.dialogue-two-space-gap",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "torture.unterminated-emphasis",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "torture.nested-emphasis",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "torture.lone-tilde",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "torture.unclosed-boneyard",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "torture.unclosed-note",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "torture.dual-missing-right",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "torture.boneyard-across-dialogue",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "torture.title-colon-value",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "torture.scene-empty-number",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "torture.utf8-combining",
+      "pass": true,
+      "issues": []
+    },
+    {
+      "id": "torture.note-two-space-gap",
+      "pass": true,
+      "issues": []
+    }
+  ],
+  "summary": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0
+  }
+}

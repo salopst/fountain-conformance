@@ -1,0 +1,440 @@
+{
+  "profile": "fountain-1.1",
+  "fixtures": [
+    {
+      "id": "title.basic",
+      "title": "Recommended title-page fields",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["title", "metadata"],
+      "source": "Title: Example\nCredit: written by\nAuthor: A. Writer\nSource: Original story\nDraft date: 2026-12-02\nContact:\n    A. Writer\n    writer@example.com\n\nINT. ROOM - DAY\n\nHello.\n",
+      "expect": {
+        "titlePage": [
+          { "key": "title", "values": ["Example"] },
+          { "key": "credit", "values": ["written by"] },
+          { "key": "author", "values": ["A. Writer"] },
+          { "key": "source", "values": ["Original story"] },
+          { "key": "draft date", "values": ["2026-12-02"] },
+          { "key": "contact", "values": ["A. Writer\nwriter@example.com"] }
+        ],
+        "elements": [
+          { "type": "scene_heading", "text": "INT. ROOM - DAY" },
+          { "type": "action", "text": "Hello." }
+        ]
+      }
+    },
+    {
+      "id": "title.multiline-custom",
+      "title": "Multiline title and custom fields under Notes",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["title", "metadata", "custom"],
+      "source": "Title:\n    LINE ONE\n    LINE TWO\nNotes:\n    UNOFFICIAL TRANSCRIPTION\n    Original air date: 1 January 2000 (BBC One)\n    Source transcript: archive/example.txt\n\nAction.\n",
+      "expect": {
+        "titlePage": [
+          { "key": "title", "values": ["LINE ONE\nLINE TWO"] },
+          { "key": "notes", "values": ["UNOFFICIAL TRANSCRIPTION"] },
+          { "key": "original air date", "values": ["1 January 2000 (BBC One)"] },
+          { "key": "source transcript", "values": ["archive/example.txt"] }
+        ],
+        "elements": [{ "type": "action", "text": "Action." }]
+      }
+    },
+    {
+      "id": "title.repeated-credits",
+      "title": "Ordered repeated Credit and Author pairs",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["title", "metadata", "repeated"],
+      "source": "Title: Example\nCredit: written by\nAuthor: First Writer\nCredit: directed by\nAuthor: Test Director\nCredit: produced by\nAuthor: Test Producer\n\nAction.\n",
+      "expect": {
+        "titlePage": [
+          { "key": "title", "values": ["Example"] },
+          { "key": "credit", "values": ["written by"] },
+          { "key": "author", "values": ["First Writer"] },
+          { "key": "credit", "values": ["directed by"] },
+          { "key": "author", "values": ["Test Director"] },
+          { "key": "credit", "values": ["produced by"] },
+          { "key": "author", "values": ["Test Producer"] }
+        ],
+        "elements": [{ "type": "action", "text": "Action." }]
+      }
+    },
+    {
+      "id": "scene.standard-numbered",
+      "title": "Standard scene heading with alphanumeric number",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["scene", "number"],
+      "source": "INT. HOUSE - DAY #1A#\n\nAction.\n",
+      "expect": {
+        "elements": [
+          { "type": "scene_heading", "text": "INT. HOUSE - DAY", "number": "1A" },
+          { "type": "action", "text": "Action." }
+        ]
+      }
+    },
+    {
+      "id": "scene.forced",
+      "title": "Forced scene heading",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["scene", "forced"],
+      "source": ".SNIPER SCOPE POV\n\nAction.\n",
+      "expect": {
+        "elements": [
+          { "type": "scene_heading", "text": "SNIPER SCOPE POV" },
+          { "type": "action", "text": "Action." }
+        ]
+      }
+    },
+    {
+      "id": "scene.ellipsis-not-heading",
+      "title": "Leading ellipsis is not a forced scene heading",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["scene", "ellipsis"],
+      "source": "...where we left off.\n",
+      "expect": { "elements": [{ "type": "action", "text": "...where we left off." }] }
+    },
+    {
+      "id": "action.forced-uppercase",
+      "title": "Forced uppercase action and following text",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["action", "forced"],
+      "source": "!SCANNING THE AISLES...\nWhere is that pit boss?\n",
+      "expect": { "elements": [{ "type": "action", "text": "SCANNING THE AISLES...\nWhere is that pit boss?" }] }
+    },
+    {
+      "id": "action.uppercase-note-boundary",
+      "title": "Blank line separates uppercase action from a note",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["action", "notes", "blank-lines"],
+      "source": "OPENING TITLES AND THEME\n\n[[theme.md]]\n",
+      "expect": {
+        "elements": [
+          { "type": "action", "text": "OPENING TITLES AND THEME" },
+          { "type": "note", "text": "theme.md" }
+        ]
+      }
+    },
+    {
+      "id": "action.uppercase-note-no-blank",
+      "title": "Missing blank line creates a character/dialogue interpretation",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["action", "notes", "blank-lines", "torture"],
+      "source": "OPENING TITLES AND THEME\n[[theme.md]]\n",
+      "expect": {
+        "elements": [
+          { "type": "character", "text": "OPENING TITLES AND THEME" },
+          { "type": "dialogue", "text": "" }
+        ]
+      }
+    },
+    {
+      "id": "character.forced-numeric",
+      "title": "Forced numeric character cue",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["character", "forced"],
+      "source": "@123\nHello.\n",
+      "expect": {
+        "elements": [
+          { "type": "character", "text": "123" },
+          { "type": "dialogue", "text": "Hello." }
+        ]
+      }
+    },
+    {
+      "id": "character.single-letter",
+      "title": "Single-letter character cue",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["character"],
+      "source": "A\nHello.\n",
+      "expect": {
+        "elements": [
+          { "type": "character", "text": "A" },
+          { "type": "dialogue", "text": "Hello." }
+        ]
+      }
+    },
+    {
+      "id": "dialogue.parenthetical",
+      "title": "Character, parenthetical, and dialogue",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["dialogue", "parenthetical"],
+      "source": "BRICK\n(starting the engine)\nSo long.\n",
+      "expect": {
+        "elements": [
+          { "type": "character", "text": "BRICK" },
+          { "type": "parenthetical", "text": "(starting the engine)" },
+          { "type": "dialogue", "text": "So long." }
+        ]
+      }
+    },
+    {
+      "id": "dialogue.dual",
+      "title": "Dual dialogue",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["dialogue", "dual-dialogue"],
+      "source": "BRICK\nNo.\n\nSTEEL ^\nNo.\n",
+      "expect": {
+        "elements": [
+          {
+            "type": "dual_dialogue",
+            "left": [
+              { "type": "character", "text": "BRICK" },
+              { "type": "dialogue", "text": "No." }
+            ],
+            "right": [
+              { "type": "character", "text": "STEEL" },
+              { "type": "dialogue", "text": "No." }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "dialogue.dual-parenthetical",
+      "title": "Dual dialogue with parentheticals",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["dialogue", "dual-dialogue", "parenthetical"],
+      "source": "BRICK\n(quietly)\nNo.\n\nSTEEL ^\n(loudly)\nYes.\n",
+      "expect": {
+        "elements": [
+          {
+            "type": "dual_dialogue",
+            "left": [
+              { "type": "character", "text": "BRICK" },
+              { "type": "parenthetical", "text": "(quietly)" },
+              { "type": "dialogue", "text": "No." }
+            ],
+            "right": [
+              { "type": "character", "text": "STEEL" },
+              { "type": "parenthetical", "text": "(loudly)" },
+              { "type": "dialogue", "text": "Yes." }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lyrics.character",
+      "title": "Lyrics immediately after a character cue",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["lyrics", "dialogue", "regression"],
+      "source": "MINSTREL\n~First line\n~Second line\n",
+      "expect": {
+        "elements": [
+          { "type": "character", "text": "MINSTREL" },
+          { "type": "lyrics", "text": "First line\nSecond line" }
+        ]
+      }
+    },
+    {
+      "id": "lyrics.standalone",
+      "title": "Standalone lyric lines",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["lyrics"],
+      "source": "~First line\n~Second line\n",
+      "expect": { "elements": [{ "type": "lyrics", "text": "First line\nSecond line" }] }
+    },
+    {
+      "id": "transition.auto-forced",
+      "title": "Automatic and forced transitions",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["transition", "forced"],
+      "source": "Action.\n\nCUT TO:\n\n> BURN TO WHITE.\n",
+      "expect": {
+        "elements": [
+          { "type": "action", "text": "Action." },
+          { "type": "transition", "text": "CUT TO:" },
+          { "type": "transition", "text": "BURN TO WHITE." }
+        ]
+      }
+    },
+    {
+      "id": "transition.false-positive",
+      "title": "Trailing spaces prevent automatic transition recognition",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["transition", "whitespace"],
+      "source": "A line ending TO: \n",
+      "expect": { "elements": [{ "type": "action", "text": "A line ending TO: " }] }
+    },
+    {
+      "id": "centered.basic",
+      "title": "Centered text",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["centered"],
+      "source": "> THE END <\n",
+      "expect": { "elements": [{ "type": "centered", "text": "THE END" }] }
+    },
+    {
+      "id": "emphasis.styles",
+      "title": "Bold, italic, underline, and combined emphasis",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["emphasis"],
+      "source": "*italic* **bold** _underline_ ***both***\n",
+      "expect": { "elements": [{ "type": "action", "text": "italic bold underline both" }] }
+    },
+    {
+      "id": "emphasis.escapes",
+      "title": "Escaped markup remains literal",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["emphasis", "escapes"],
+      "source": "\\*literal\\* \\_under\\_ \\~not lyric\n",
+      "expect": { "elements": [{ "type": "action", "text": "*literal* _under_ ~not lyric" }] }
+    },
+    {
+      "id": "page.break",
+      "title": "Explicit page break",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["page-break"],
+      "source": "Action one\n\n===\n\nAction two\n",
+      "expect": {
+        "elements": [
+          { "type": "action", "text": "Action one" },
+          { "type": "page_break" },
+          { "type": "action", "text": "Action two" }
+        ]
+      }
+    },
+    {
+      "id": "notes.inline",
+      "title": "Inline note removal from visible text",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["notes", "inline"],
+      "source": "JACK\nHello[[editorial note]] world.\n",
+      "expect": {
+        "elements": [
+          { "type": "character", "text": "JACK" },
+          { "type": "dialogue", "text": "Hello world." }
+        ]
+      }
+    },
+    {
+      "id": "notes.standalone-multiline",
+      "title": "Standalone multiline note",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["notes", "multiline"],
+      "source": "[[First line\nSecond line]]\n",
+      "expect": { "elements": [{ "type": "note", "text": "First line\nSecond line" }] }
+    },
+    {
+      "id": "boneyard.block",
+      "title": "Multiline boneyard preservation",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["boneyard"],
+      "source": "Action one\n\n/*\nOMITTED\n*/\n\nAction two\n",
+      "expect": {
+        "elements": [
+          { "type": "action", "text": "Action one" },
+          { "type": "boneyard", "text": "OMITTED", "label": "OMITTED" },
+          { "type": "action", "text": "Action two" }
+        ]
+      }
+    },
+    {
+      "id": "sections.synopses",
+      "title": "Sections and synopses",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["sections", "synopses"],
+      "source": "# Act\n\n= Summary\n\nINT. ROOM - DAY\n\n= Scene summary\n\nAction.\n",
+      "expect": {
+        "elements": [
+          { "type": "section", "text": "Act", "depth": 1 },
+          { "type": "synopsis", "text": "Summary" },
+          { "type": "scene_heading", "text": "INT. ROOM - DAY" },
+          { "type": "synopsis", "text": "Scene summary" },
+          { "type": "action", "text": "Action." }
+        ]
+      }
+    },
+    {
+      "id": "linebreaks.dialogue-gap",
+      "title": "Blank line ends dialogue",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["dialogue", "line-breaks"],
+      "source": "DAN\nTen.\nFour.\n\nHit or stand?\n",
+      "expect": {
+        "elements": [
+          { "type": "character", "text": "DAN" },
+          { "type": "dialogue", "text": "Ten.\nFour." },
+          { "type": "action", "text": "Hit or stand?" }
+        ]
+      }
+    },
+    {
+      "id": "unicode.diacritics",
+      "title": "UTF-8 diacritics are preserved",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["unicode", "utf-8"],
+      "source": "EDMUND\nJosé, por favor.\n",
+      "expect": {
+        "elements": [
+          { "type": "character", "text": "EDMUND" },
+          { "type": "dialogue", "text": "José, por favor." }
+        ]
+      }
+    },
+    {
+      "id": "scene.number-variants",
+      "title": "Scene number variants",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["scene", "number"],
+      "source": "INT. A - DAY #A1#\n\nINT. B - DAY #I-1-A#\n\nINT. C - DAY #1.#\n",
+      "expect": {
+        "elements": [
+          { "type": "scene_heading", "text": "INT. A - DAY", "number": "A1" },
+          { "type": "scene_heading", "text": "INT. B - DAY", "number": "I-1-A" },
+          { "type": "scene_heading", "text": "INT. C - DAY", "number": "1." }
+        ]
+      }
+    },
+    {
+      "id": "indentation.action",
+      "title": "Action indentation is preserved",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["action", "indentation"],
+      "source": "    Indented action.\n",
+      "expect": { "elements": [{ "type": "action", "text": "    Indented action." }] }
+    },
+    {
+      "id": "title.after-body",
+      "title": "A later title-looking line is action",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["title", "action"],
+      "source": "Action.\n\nTitle: Not metadata\n",
+      "expect": {
+        "elements": [
+          { "type": "action", "text": "Action." },
+          { "type": "action", "text": "Title: Not metadata" }
+        ]
+      }
+    }
+  ]
+}

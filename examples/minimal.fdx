@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<FinalDraft DocumentType="Script" Template="No" Version="1">
+  <Content>
+    <Paragraph Type="Scene Heading" Number="1A">
+      <SceneProperties>
+        <Summary>
+          <Paragraph>
+            <Text>A scene-level summary.</Text>
+          </Paragraph>
+        </Summary>
+      </SceneProperties>
+      <Text>INT. EXAMPLE ROOM - DAY</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <ScriptNote ID="1">
+        <Paragraph>
+        <Text>An editorial annotation.</Text>
+        </Paragraph>
+      </ScriptNote>
+      <Text>Plain </Text>
+      <Text Style="Bold+Italic">important</Text>
+      <Text> action.</Text>
+    </Paragraph>
+    <Paragraph Type="Character">
+      <Text>ALEX</Text>
+    </Paragraph>
+    <Paragraph Type="Parenthetical">
+      <Text>(quietly)</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text>José, por favor.</Text>
+    </Paragraph>
+    <Paragraph Type="Dialogue">
+      <Text Style="Italic">A lyric line</Text>
+    </Paragraph>
+    <Paragraph>
+      <DualDialogue>
+        <Paragraph Type="Character">
+          <Text>SAM</Text>
+        </Paragraph>
+        <Paragraph Type="Dialogue">
+          <Text>Now.</Text>
+        </Paragraph>
+        <Paragraph Type="Character">
+          <Text>JO</Text>
+        </Paragraph>
+        <Paragraph Type="Dialogue">
+          <Text>Together.</Text>
+        </Paragraph>
+      </DualDialogue>
+    </Paragraph>
+    <Paragraph Type="Action" Alignment="Center" StartsNewPage="Yes">
+      <Text>THE END</Text>
+    </Paragraph>
+    <Paragraph Type="General">
+      <Text>A standalone note.</Text>
+    </Paragraph>
+  </Content>
+  <TitlePage>
+    <Content>
+      <Paragraph Alignment="Center">
+        <Text>Example Screenplay</Text>
+      </Paragraph>
+      <Paragraph Alignment="Center">
+        <Text>written by</Text>
+      </Paragraph>
+      <Paragraph Alignment="Center">
+        <Text>A. Writer</Text>
+      </Paragraph>
+      <Paragraph Alignment="Left">
+        <Text>2026-12-02</Text>
+      </Paragraph>
+    </Content>
+  </TitlePage>
+</FinalDraft>

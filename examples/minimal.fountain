@@ -1,0 +1,34 @@
+Title: Example Screenplay
+Credit: written by
+Author: A. Writer
+Draft date: 2026-12-02
+
+INT. EXAMPLE ROOM - DAY #1A#
+
+= A scene-level summary.
+
+Plain [[An editorial annotation.]]***important*** action.
+
+ALEX
+(quietly)
+José, por favor.
+~A lyric line
+
+SAM
+Now.
+
+JO ^
+Together.
+
+===
+
+>THE END<
+
+[[A standalone note.]]
+
+# Appendix
+
+/*
+EDITORIAL
+Omitted source metadata.
+*/

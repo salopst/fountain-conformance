@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fountain-conformance.invalid/schemas/document.schema.json",
+  "title": "Normalised Fountain 1.1 document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["astVersion", "fountainVersion", "profile", "titlePage", "elements", "warnings"],
+  "properties": {
+    "astVersion": { "const": "1.0" },
+    "fountainVersion": { "const": "1.1" },
+    "profile": { "type": "string", "minLength": 1 },
+    "titlePage": { "type": "array", "items": { "$ref": "#/$defs/titleField" } },
+    "elements": { "type": "array", "items": { "$ref": "#/$defs/element" } },
+    "warnings": { "type": "array", "items": { "$ref": "#/$defs/issue" } }
+  },
+  "$defs": {
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "severity"],
+      "properties": {
+        "code": { "type": "string", "minLength": 1 },
+        "message": { "type": "string" },
+        "severity": { "enum": ["warning", "error"] },
+        "line": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "richText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "spans", "notes"],
+      "properties": {
+        "text": { "type": "string" },
+        "spans": { "type": "array", "items": { "$ref": "#/$defs/span" } },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "offset"],
+            "properties": {
+              "text": { "type": "string" },
+              "offset": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "styles"],
+      "properties": {
+        "text": { "type": "string" },
+        "styles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["bold", "italic", "underline"] }
+        }
+      }
+    },
+    "titleField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "values"],
+      "properties": {
+        "key": { "type": "string", "minLength": 1 },
+        "values": { "type": "array", "items": { "$ref": "#/$defs/richText" } }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["action", "scene_heading", "character", "dialogue", "parenthetical", "lyrics", "transition", "centered", "page_break", "note", "section", "synopsis", "boneyard", "unknown", "dual_dialogue"] },
+        "content": { "$ref": "#/$defs/richText" },
+        "number": { "type": "string" },
+        "forced": { "type": "boolean" },
+        "depth": { "type": "integer", "minimum": 1 },
+        "label": { "type": "string" },
+        "standalone": { "type": "boolean" },
+        "sourceType": { "type": "string" },
+        "line": { "type": "integer", "minimum": 1 },
+        "left": { "type": "array", "items": { "$ref": "#/$defs/speechPart" } },
+        "right": { "type": "array", "items": { "$ref": "#/$defs/speechPart" } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "page_break" } }, "required": ["type"] },
+          "then": { "not": { "required": ["content"] } },
+          "else": {
+            "oneOf": [
+              { "required": ["content"] },
+              { "required": ["left", "right"] }
+            ]
+          }
+        }
+      ]
+    },
+    "speechPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "content"],
+      "properties": {
+        "type": { "enum": ["character", "dialogue", "parenthetical", "lyrics", "note"] },
+        "content": { "$ref": "#/$defs/richText" },
+        "standalone": { "type": "boolean" },
+        "forced": { "type": "boolean" },
+        "line": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

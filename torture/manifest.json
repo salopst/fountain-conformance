@@ -1,0 +1,138 @@
+{
+  "profile": "fountain-1.1",
+  "fixtures": [
+    {
+      "id": "torture.dialogue-two-space-gap",
+      "title": "Two-space blank line within dialogue",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["dialogue", "line-breaks", "torture"],
+      "sourceFile": "dialogue-two-space-gap.fountain",
+      "expect": {
+        "elements": [
+          { "type": "character", "text": "DAN" },
+          { "type": "dialogue", "text": "Ten.\n\nHit or stand?" }
+        ]
+      }
+    },
+    {
+      "id": "torture.unterminated-emphasis",
+      "title": "Unterminated emphasis remains literal",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["emphasis", "torture"],
+      "sourceFile": "unterminated-emphasis.fountain",
+      "expect": { "elements": [{ "type": "action", "text": "*not closed" }] }
+    },
+    {
+      "id": "torture.nested-emphasis",
+      "title": "Nested emphasis",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["emphasis", "torture"],
+      "sourceFile": "nested-emphasis.fountain",
+      "expect": { "elements": [{ "type": "action", "text": "italic both" }] }
+    },
+    {
+      "id": "torture.lone-tilde",
+      "title": "Nonstandard lone-tilde stanza separator",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["lyrics", "nonstandard", "torture"],
+      "sourceFile": "lone-tilde.fountain",
+      "expect": {
+        "elements": [
+          { "type": "character", "text": "MINSTREL" },
+          { "type": "lyrics", "text": "One" },
+          { "type": "dialogue", "text": "~" },
+          { "type": "lyrics", "text": "Two" }
+        ],
+        "issues": [{ "code": "lone_tilde_stanza_separator", "severity": "warning" }]
+      }
+    },
+    {
+      "id": "torture.unclosed-boneyard",
+      "title": "Unclosed boneyard is reported",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["boneyard", "errors", "torture"],
+      "sourceFile": "unclosed-boneyard.fountain",
+      "expect": { "issues": [{ "code": "unclosed_boneyard", "severity": "error" }] }
+    },
+    {
+      "id": "torture.unclosed-note",
+      "title": "Unclosed note is reported",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["notes", "errors", "torture"],
+      "sourceFile": "unclosed-note.fountain",
+      "expect": { "issues": [{ "code": "unclosed_note", "severity": "error" }] }
+    },
+    {
+      "id": "torture.dual-missing-right",
+      "title": "Dual dialogue without a right speech is reported",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["dual-dialogue", "errors", "torture"],
+      "sourceFile": "dual-missing-right.fountain",
+      "expect": { "issues": [{ "code": "invalid_dual_dialogue", "severity": "error" }] }
+    },
+    {
+      "id": "torture.boneyard-across-dialogue",
+      "title": "Boneyard across dialogue",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["boneyard", "dialogue", "torture"],
+      "sourceFile": "boneyard-across-dialogue.fountain",
+      "expect": {}
+    },
+    {
+      "id": "torture.title-colon-value",
+      "title": "Colons inside title values are preserved",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["title", "metadata", "torture"],
+      "sourceFile": "title-colon-value.fountain",
+      "expect": {
+        "titlePage": [
+          { "key": "title", "values": ["Blackadder II: Episode 3: Potato"] },
+          { "key": "credit", "values": ["written by"] },
+          { "key": "author", "values": ["A. Writer"] }
+        ],
+        "elements": [{ "type": "action", "text": "Action." }]
+      }
+    },
+    {
+      "id": "torture.scene-empty-number",
+      "title": "Empty scene number is reported",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["scene", "number", "errors", "torture"],
+      "sourceFile": "scene-empty-number.fountain",
+      "expect": { "issues": [{ "code": "invalid_scene_number", "severity": "error" }] }
+    },
+    {
+      "id": "torture.utf8-combining",
+      "title": "Combining UTF-8 diacritics are preserved",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["unicode", "utf-8", "torture"],
+      "sourceFile": "utf8-combining.fountain",
+      "expect": {
+        "elements": [
+          { "type": "character", "text": "EDMUND" },
+          { "type": "dialogue", "text": "José, por favor." }
+        ]
+      }
+    },
+    {
+      "id": "torture.note-two-space-gap",
+      "title": "Two-space blank line inside a note",
+      "profile": "fountain-1.1",
+      "fountainVersion": "1.1",
+      "tags": ["notes", "line-breaks", "torture"],
+      "sourceFile": "note-two-space-gap.fountain",
+      "expect": { "elements": [{ "type": "note", "text": "First paragraph.\n  \nSecond paragraph." }] }
+    }
+  ]
+}

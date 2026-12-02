@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<FinalDraft DocumentType="Script" Template="No" Version="1">
+  <Content>
+    <Paragraph Type="Scene Heading" Number="1">
+      <SceneProperties>
+        <Summary>
+          <Paragraph><Text>A summary.</Text></Paragraph>
+        </Summary>
+      </SceneProperties>
+      <Text>INT. ROOM - DAY</Text>
+    </Paragraph>
+    <Paragraph Type="Action">
+      <ScriptNote ID="1"><Paragraph><Text>A note.</Text></Paragraph></ScriptNote>
+      <Text>Plain </Text>
+      <Text Style="Bold+Italic">important</Text>
+      <Text> action.</Text>
+    </Paragraph>
+    <Paragraph Type="Character"><Text>ALEX</Text></Paragraph>
+    <Paragraph Type="Dialogue"><Text>José, por favor.</Text></Paragraph>
+    <Paragraph>
+      <DualDialogue>
+        <Paragraph Type="Character"><Text>SAM</Text></Paragraph>
+        <Paragraph Type="Dialogue"><Text>Now.</Text></Paragraph>
+        <Paragraph Type="Character"><Text>JO</Text></Paragraph>
+        <Paragraph Type="Dialogue"><Text>Together.</Text></Paragraph>
+      </DualDialogue>
+    </Paragraph>
+    <Paragraph Type="Action" Alignment="Center" StartsNewPage="Yes"><Text>THE END</Text></Paragraph>
+  </Content>
+  <TitlePage>
+    <Content>
+      <Paragraph Alignment="Center"><Text>Example</Text></Paragraph>
+      <Paragraph Alignment="Left"><Text>2026-12-02</Text></Paragraph>
+    </Content>
+  </TitlePage>
+</FinalDraft>

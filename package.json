@@ -1,0 +1,76 @@
+{
+  "name": "fountain-conformance",
+  "version": "0.1.0",
+  "description": "Fountain 1.1 conformance fixtures, parser adapters, JSON/XML schemas, and FDX tooling",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "fountain-conformance": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "fixtures",
+    "profiles",
+    "torture",
+    "examples",
+    "reports",
+    "xml/validate.py",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test test/*.test.ts",
+    "test:xml": "python3 -m unittest discover -s xml/tests -p 'test_*.py'",
+    "test:all": "npm test && npm run test:xml",
+    "validate": "tsx src/cli.ts validate",
+    "conformance": "tsx src/cli.ts"
+  },
+  "peerDependencies": {
+    "fountain-js": ">=1.2.4"
+  },
+  "peerDependenciesMeta": {
+    "fountain-js": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/salopst/fountain-conformance.git"
+  },
+  "keywords": [
+    "fountain",
+    "screenplay",
+    "fdx",
+    "conformance",
+    "xsd",
+    "relaxng",
+    "schematron"
+  ],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/salopst/fountain-conformance/issues"
+  },
+  "homepage": "https://github.com/salopst/fountain-conformance#readme",
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "xmllint-wasm": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "fountain-js": "^1.2.4",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

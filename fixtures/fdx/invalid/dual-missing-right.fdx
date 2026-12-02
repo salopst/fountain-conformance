@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FinalDraft DocumentType="Script" Version="1">
+  <Content>
+    <Paragraph>
+      <DualDialogue>
+        <Paragraph Type="Character"><Text>SAM</Text></Paragraph>
+        <Paragraph Type="Dialogue"><Text>Only one speaker.</Text></Paragraph>
+      </DualDialogue>
+    </Paragraph>
+  </Content>
+</FinalDraft>

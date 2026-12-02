@@ -1,0 +1,14 @@
+{
+  "fountainVersion": "1.1",
+  "features": [
+    {
+      "id": "blackadder-house-profile",
+      "title": "Blackadder extensions kept separate from core Fountain",
+      "specSection": "Project profile, not a vendor-neutral Fountain requirement",
+      "required": false,
+      "fixtureIds": ["title.repeated-credits", "scene.forced", "lyrics.character", "action.uppercase-note-boundary", "unicode.diacritics"],
+      "fdxMapping": "lossy",
+      "notes": "Ordered repeated Credit/Author pairs, visible .SCENE numbering, labelled metadata boneyards, and typewriter punctuation are project conventions. UTF-8 and diacritics are preserved. Episode transcripts are never bundled."
+    }
+  ]
+}

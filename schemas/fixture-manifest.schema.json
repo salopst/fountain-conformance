@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fountain-conformance.invalid/schemas/fixture-manifest.schema.json",
+  "title": "Fountain conformance fixture manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["profile", "fixtures"],
+  "properties": {
+    "profile": { "type": "string", "minLength": 1 },
+    "fixtures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "profile", "fountainVersion", "tags", "expect"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+          "title": { "type": "string", "minLength": 1 },
+          "profile": { "type": "string", "minLength": 1 },
+          "fountainVersion": { "const": "1.1" },
+          "tags": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+          "source": { "type": "string" },
+          "sourceFile": { "type": "string" },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "titlePage": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["key", "values"],
+                  "properties": {
+                    "key": { "type": "string" },
+                    "values": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              },
+              "elements": { "type": "array", "items": { "$ref": "#/$defs/expectedElement" } },
+              "issues": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["code"],
+                  "properties": {
+                    "code": { "type": "string" },
+                    "severity": { "enum": ["warning", "error"] }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "oneOf": [{ "required": ["source"] }, { "required": ["sourceFile"] }]
+      }
+    }
+  },
+  "$defs": {
+    "expectedElement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string" },
+        "text": { "type": "string" },
+        "number": { "type": "string" },
+        "depth": { "type": "integer", "minimum": 1 },
+        "label": { "type": "string" },
+        "sourceType": { "type": "string" },
+        "left": { "type": "array", "items": { "$ref": "#/$defs/expectedElement" } },
+        "right": { "type": "array", "items": { "$ref": "#/$defs/expectedElement" } }
+      }
+    }
+  }
+}

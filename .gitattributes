@@ -1,0 +1,3 @@
+# Intentional two-space blank lines are Fountain syntax in these two fixtures.
+torture/dialogue-two-space-gap.fountain whitespace=-trailing-space
+torture/note-two-space-gap.fountain whitespace=-trailing-space

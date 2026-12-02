@@ -1,0 +1,96 @@
+{
+  "astVersion": "1.0",
+  "fountainVersion": "1.1",
+  "profile": "fountain-1.1",
+  "titlePage": [
+    {
+      "key": "title",
+      "values": [{ "text": "Example Screenplay", "spans": [{ "text": "Example Screenplay", "styles": [] }], "notes": [] }]
+    },
+    {
+      "key": "credit",
+      "values": [{ "text": "written by", "spans": [{ "text": "written by", "styles": [] }], "notes": [] }]
+    },
+    {
+      "key": "author",
+      "values": [{ "text": "A. Writer", "spans": [{ "text": "A. Writer", "styles": [] }], "notes": [] }]
+    },
+    {
+      "key": "draft date",
+      "values": [{ "text": "2026-12-02", "spans": [{ "text": "2026-12-02", "styles": [] }], "notes": [] }]
+    }
+  ],
+  "elements": [
+    {
+      "type": "scene_heading",
+      "number": "1A",
+      "content": { "text": "INT. EXAMPLE ROOM - DAY", "spans": [{ "text": "INT. EXAMPLE ROOM - DAY", "styles": [] }], "notes": [] }
+    },
+    {
+      "type": "synopsis",
+      "content": { "text": "A scene-level summary.", "spans": [{ "text": "A scene-level summary.", "styles": [] }], "notes": [] }
+    },
+    {
+      "type": "action",
+      "content": {
+        "text": "Plain important action.",
+        "spans": [
+          { "text": "Plain ", "styles": [] },
+          { "text": "important", "styles": ["bold", "italic"] },
+          { "text": " action.", "styles": [] }
+        ],
+        "notes": [{ "text": "An editorial annotation.", "offset": 6 }]
+      }
+    },
+    {
+      "type": "character",
+      "content": { "text": "ALEX", "spans": [{ "text": "ALEX", "styles": [] }], "notes": [] }
+    },
+    {
+      "type": "parenthetical",
+      "content": { "text": "(quietly)", "spans": [{ "text": "(quietly)", "styles": [] }], "notes": [] }
+    },
+    {
+      "type": "dialogue",
+      "content": { "text": "José, por favor.", "spans": [{ "text": "José, por favor.", "styles": [] }], "notes": [] }
+    },
+    {
+      "type": "lyrics",
+      "content": { "text": "A lyric line", "spans": [{ "text": "A lyric line", "styles": [] }], "notes": [] }
+    },
+    {
+      "type": "dual_dialogue",
+      "left": [
+        { "type": "character", "content": { "text": "SAM", "spans": [{ "text": "SAM", "styles": [] }], "notes": [] } },
+        { "type": "dialogue", "content": { "text": "Now.", "spans": [{ "text": "Now.", "styles": [] }], "notes": [] } }
+      ],
+      "right": [
+        { "type": "character", "content": { "text": "JO", "spans": [{ "text": "JO", "styles": [] }], "notes": [] } },
+        { "type": "dialogue", "content": { "text": "Together.", "spans": [{ "text": "Together.", "styles": [] }], "notes": [] } }
+      ]
+    },
+    {
+      "type": "page_break"
+    },
+    {
+      "type": "centered",
+      "content": { "text": "THE END", "spans": [{ "text": "THE END", "styles": [] }], "notes": [] }
+    },
+    {
+      "type": "note",
+      "standalone": true,
+      "content": { "text": "A standalone note.", "spans": [{ "text": "A standalone note.", "styles": [] }], "notes": [] }
+    },
+    {
+      "type": "section",
+      "depth": 1,
+      "content": { "text": "Appendix", "spans": [{ "text": "Appendix", "styles": [] }], "notes": [] }
+    },
+    {
+      "type": "boneyard",
+      "label": "EDITORIAL",
+      "content": { "text": "Omitted source metadata.", "spans": [{ "text": "Omitted source metadata.", "styles": [] }], "notes": [] }
+    }
+  ],
+  "warnings": []
+}

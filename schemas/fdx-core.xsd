@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xml="http://www.w3.org/XML/1998/namespace" elementFormDefault="qualified">
+  <xs:annotation><xs:documentation>Independent strict FDX exporter profile. Not Final Draft certification.</xs:documentation></xs:annotation>
+
+  <xs:simpleType name="yesNo">
+    <xs:restriction base="xs:string"><xs:enumeration value="Yes"/><xs:enumeration value="No"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="alignment">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Left"/><xs:enumeration value="Center"/><xs:enumeration value="Right"/><xs:enumeration value="Full"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="paragraphType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Scene Heading"/><xs:enumeration value="Action"/><xs:enumeration value="Character"/>
+      <xs:enumeration value="Dialogue"/><xs:enumeration value="Parenthetical"/><xs:enumeration value="Transition"/>
+      <xs:enumeration value="General"/><xs:enumeration value="Singing"/><xs:enumeration value="Lyrics"/>
+      <xs:enumeration value="Shot"/><xs:enumeration value="Cast List"/><xs:enumeration value="New Act"/>
+      <xs:enumeration value="End of Act"/><xs:enumeration value="Outline Body"/><xs:enumeration value="Outline 1"/>
+      <xs:enumeration value="Outline 2"/><xs:enumeration value="Outline 3"/><xs:enumeration value="Outline 4"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="style">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value=""/><xs:enumeration value="Bold"/><xs:enumeration value="Italic"/><xs:enumeration value="Underline"/>
+      <xs:enumeration value="Bold+Italic"/><xs:enumeration value="Bold+Underline"/><xs:enumeration value="Italic+Underline"/>
+      <xs:enumeration value="Bold+Italic+Underline"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="textType" mixed="true">
+    <xs:attribute name="Style" type="style" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="noteParagraph">
+    <xs:sequence><xs:element name="Text" type="textType" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="scriptNote">
+    <xs:sequence><xs:element name="Paragraph" type="noteParagraph"/></xs:sequence>
+    <xs:attribute name="ID" type="xs:string" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="summary">
+    <xs:sequence><xs:element name="Paragraph" type="noteParagraph"/></xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="sceneProperties">
+    <xs:sequence><xs:element name="Summary" type="summary" minOccurs="0"/></xs:sequence>
+    <xs:attribute name="Length" type="xs:string" use="optional"/>
+    <xs:attribute name="Page" type="xs:string" use="optional"/>
+    <xs:attribute name="Title" type="xs:string" use="optional"/>
+    <xs:attribute name="Number" type="xs:string" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="paragraph">
+    <xs:sequence>
+      <xs:element name="SceneProperties" type="sceneProperties" minOccurs="0"/>
+      <xs:element name="ScriptNote" type="scriptNote" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="DualDialogue" type="dualDialogue" minOccurs="0"/>
+      <xs:element name="Text" type="textType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="Type" type="paragraphType" use="optional"/>
+    <xs:attribute name="Alignment" type="alignment" use="optional"/>
+    <xs:attribute name="Number" type="xs:string" use="optional"/>
+    <xs:attribute name="StartsNewPage" type="yesNo" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="dualDialogue">
+    <xs:sequence><xs:element name="Paragraph" type="paragraph" minOccurs="2" maxOccurs="unbounded"/></xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="content">
+    <xs:sequence><xs:element name="Paragraph" type="paragraph" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="titlePage">
+    <xs:sequence><xs:element name="Content" type="content"/></xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="member">
+    <xs:attribute name="Actor" type="xs:string" use="optional"/>
+    <xs:attribute name="Character" type="xs:string" use="optional"/>
+  </xs:complexType>
+  <xs:complexType name="cast">
+    <xs:sequence><xs:element name="Member" type="member" minOccurs="0" maxOccurs="unbounded"/></xs:sequence>
+  </xs:complexType>
+
+  <xs:element name="FinalDraft">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Content" type="content"/>
+        <xs:element name="TitlePage" type="titlePage" minOccurs="0"/>
+        <xs:element name="Cast" type="cast" minOccurs="0"/>
+      </xs:sequence>
+      <xs:attribute name="DocumentType" type="xs:string" use="required" fixed="Script"/>
+      <xs:attribute name="Template" type="yesNo" use="optional"/>
+      <xs:attribute name="Version" type="xs:string" use="required"/>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grammar xmlns="http://relaxng.org/ns/structure/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <start><ref name="finalDraft"/></start>
+
+  <define name="finalDraft">
+    <element name="FinalDraft">
+      <attribute name="DocumentType"><value>Script</value></attribute>
+      <attribute name="Version"><text/></attribute>
+      <optional><attribute name="Template"><choice><value>Yes</value><value>No</value></choice></attribute></optional>
+      <ref name="content"/>
+      <optional><ref name="titlePage"/></optional>
+      <optional><ref name="cast"/></optional>
+    </element>
+  </define>
+  <define name="content">
+    <element name="Content"><zeroOrMore><ref name="paragraph"/></zeroOrMore></element>
+  </define>
+  <define name="titlePage">
+    <element name="TitlePage"><ref name="content"/></element>
+  </define>
+  <define name="cast">
+    <element name="Cast"><zeroOrMore><element name="Member"><ref name="memberAttributes"/></element></zeroOrMore></element>
+  </define>
+  <define name="memberAttributes">
+    <optional><attribute name="Actor"><text/></attribute></optional>
+    <optional><attribute name="Character"><text/></attribute></optional>
+  </define>
+
+  <define name="paragraph">
+    <element name="Paragraph">
+      <optional><attribute name="Type"><choice>
+        <value>Scene Heading</value><value>Action</value><value>Character</value><value>Dialogue</value>
+        <value>Parenthetical</value><value>Transition</value><value>General</value><value>Singing</value><value>Lyrics</value>
+        <value>Shot</value><value>Cast List</value><value>New Act</value><value>End of Act</value>
+        <value>Outline Body</value><value>Outline 1</value><value>Outline 2</value><value>Outline 3</value><value>Outline 4</value>
+      </choice></attribute></optional>
+      <optional><attribute name="Alignment"><choice><value>Left</value><value>Center</value><value>Right</value><value>Full</value></choice></attribute></optional>
+      <optional><attribute name="Number"><text/></attribute></optional>
+      <optional><attribute name="StartsNewPage"><choice><value>Yes</value><value>No</value></choice></attribute></optional>
+      <interleave>
+        <optional><ref name="sceneProperties"/></optional>
+        <zeroOrMore><ref name="scriptNote"/></zeroOrMore>
+        <optional><ref name="dualDialogue"/></optional>
+        <zeroOrMore><ref name="textRun"/></zeroOrMore>
+      </interleave>
+    </element>
+  </define>
+  <define name="textRun">
+    <element name="Text">
+      <optional><attribute name="Style"><choice>
+        <value></value><value>Bold</value><value>Italic</value><value>Underline</value>
+        <value>Bold+Italic</value><value>Bold+Underline</value><value>Italic+Underline</value><value>Bold+Italic+Underline</value>
+      </choice></attribute></optional>
+      <text/>
+    </element>
+  </define>
+  <define name="sceneProperties">
+    <element name="SceneProperties">
+      <optional><attribute name="Length"><text/></attribute></optional>
+      <optional><attribute name="Page"><text/></attribute></optional>
+      <optional><attribute name="Title"><text/></attribute></optional>
+      <optional><attribute name="Number"><text/></attribute></optional>
+      <optional><element name="Summary"><ref name="noteParagraph"/></element></optional>
+    </element>
+  </define>
+  <define name="scriptNote">
+    <element name="ScriptNote"><optional><attribute name="ID"><text/></attribute></optional><ref name="noteParagraph"/></element>
+  </define>
+  <define name="noteParagraph">
+    <element name="Paragraph"><zeroOrMore><ref name="textRun"/></zeroOrMore></element>
+  </define>
+  <define name="dualDialogue">
+    <element name="DualDialogue">
+      <ref name="paragraph"/>
+      <oneOrMore><ref name="paragraph"/></oneOrMore>
+    </element>
+  </define>
+</grammar>
