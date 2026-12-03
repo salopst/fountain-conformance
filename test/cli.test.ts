@@ -48,3 +48,22 @@ test('corpus command reports intentional torture errors without hiding passes', 
   }
   assert.equal(result.status, 1);
 });
+
+test('ast command writes a schema-valid AST and source validation report', () => {
+  const temporary = mkdtempSync(path.join(os.tmpdir(), 'fc-ast-test-'));
+  try {
+    const adapter = process.env.FOUNTAIN_JS_PATH ?? 'fountain-js';
+    const astOutput = path.join(temporary, 'example.ast.json');
+    const validationOutput = path.join(temporary, 'validation.json');
+    execFileSync(tsx, [path.join(root, 'src', 'cli.ts'), 'ast', '--adapter', adapter, path.join(root, 'torture', 'title-colon-value.fountain'), astOutput, '--validation', validationOutput], { cwd: root, encoding: 'utf8' });
+    const document = JSON.parse(readFileSync(astOutput, 'utf8'));
+    const report = JSON.parse(readFileSync(validationOutput, 'utf8'));
+    assert.equal(document.astVersion, '1.0');
+    assert.equal(document.fountainVersion, '1.1');
+    assert.equal(report.valid, true);
+    assert.match(report.source.sha256, /^[0-9a-f]{64}$/);
+    assert.equal(report.parser.version, '1.2.4');
+  } finally {
+    rmSync(temporary, { recursive: true, force: true });
+  }
+});

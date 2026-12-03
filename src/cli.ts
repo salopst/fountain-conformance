@@ -2,6 +2,7 @@
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { createFountainJsAdapter } from './adapters/fountain-js';
 import { exportFdx } from './fdx';
 import { runManifest, FixtureResult } from './fixtures';
@@ -131,6 +132,36 @@ async function runCorpus(modulePath: string, directory: string, includeFdx: bool
   return reportValue.summary.failed === 0 ? 0 : 1;
 }
 
+async function exportAst(modulePath: string, input: string, output: string, validationOutput?: string): Promise<number> {
+  const adapter = createFountainJsAdapter(modulePath);
+  const source = readFileSync(input, 'utf8');
+  const document = await adapter.parse(source, input);
+  const issues = [
+    ...validateDocument(document),
+    ...document.warnings.filter((warning) => warning.severity === 'error'),
+  ];
+  const report = {
+    source: { name: path.basename(input), sha256: createHash('sha256').update(source).digest('hex') },
+    parser: { name: adapter.name, version: adapter.version },
+    valid: issues.length === 0,
+    issues,
+  };
+  if (validationOutput) {
+    const schemaIssues = validateWithSchema('ast-validation.schema.json', report, 'validation');
+    if (schemaIssues.length > 0) throw new Error(issuesText(schemaIssues));
+    mkdirSync(path.dirname(path.resolve(validationOutput)), { recursive: true });
+    writeFileSync(validationOutput, JSON.stringify(report, null, 2) + '\n');
+  }
+  if (issues.length > 0) {
+    console.error(issuesText(issues));
+    return 1;
+  }
+  mkdirSync(path.dirname(path.resolve(output)), { recursive: true });
+  writeFileSync(output, JSON.stringify(document, null, 2) + '\n');
+  console.log(`PASS: ${output} contains a schema-valid AST from ${adapter.name} ${adapter.version}.`);
+  return 0;
+}
+
 async function exportDocument(input: string, output: string): Promise<number> {
   const document = readJson<FountainDocument>(input);
   const issues = validateDocument(document);
@@ -174,6 +205,11 @@ async function main(): Promise<number> {
       if (args[0] !== '--adapter' || !args[1] || !args[2]) throw new Error('Usage: corpus --adapter MODULE DIRECTORY [--fdx]');
       return runCorpus(args[1], path.resolve(args[2]), args.includes('--fdx'));
     }
+    case 'ast': {
+      if (args[0] !== '--adapter' || args.length < 4) throw new Error('Usage: ast --adapter MODULE INPUT.fountain OUTPUT.ast.json [--validation FILE]');
+      const validationIndex = args.indexOf('--validation');
+      return exportAst(args[1], path.resolve(args[2]), path.resolve(args[3]), validationIndex >= 0 ? path.resolve(args[validationIndex + 1]) : undefined);
+    }
     case 'fdx': {
       if (args.length !== 2) throw new Error('Usage: fdx INPUT.ast.json OUTPUT.fdx');
       return exportDocument(path.resolve(args[0]), path.resolve(args[1]));
@@ -183,7 +219,7 @@ async function main(): Promise<number> {
       return 0;
     }
     default:
-      console.log(`Fountain Conformance\n\nCommands:\n  validate\n  run [--adapter MODULE] [--output FILE]\n  corpus --adapter MODULE DIRECTORY [--fdx]\n  fdx INPUT.ast.json OUTPUT.fdx\n  report`);
+      console.log(`Fountain Conformance\n\nCommands:\n  validate\n  run [--adapter MODULE] [--output FILE]\n  corpus --adapter MODULE DIRECTORY [--fdx]\n  ast --adapter MODULE INPUT.fountain OUTPUT.ast.json [--validation FILE]\n  fdx INPUT.ast.json OUTPUT.fdx\n  report`);
       return command ? 1 : 0;
   }
 }

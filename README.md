@@ -60,6 +60,14 @@ npx tsx src/cli.ts corpus --adapter /absolute/path/to/fountain-js/dist/index.js 
 
 `--fdx` also exports every parsed file and requires it to pass XSD, RELAX NG, and Schematron. Error-severity lint diagnostics fail the file even when its AST is structurally valid.
 
+### Generate AST for a downstream site
+
+```sh
+npx tsx src/cli.ts ast --adapter /absolute/path/to/fountain-js/dist/index.js input.fountain output.ast.json --validation output.validation.json
+```
+
+The AST output is schema-valid JSON suitable for a semantic site renderer. The validation report records the source SHA-256, parser identity/version, and diagnostics. Error-severity issues prevent AST publication; warnings remain visible in the report.
+
 ### Export a normalised AST to FDX
 
 ```sh
